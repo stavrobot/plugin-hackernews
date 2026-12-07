@@ -41,6 +41,14 @@ Requires the `cookie` config value to be set (see Configuration below).
 
 **Returns:** `{ "id": <item id>, "url": "https://news.ycombinator.com/item?id=<id>" }`
 
+## Approvals
+
+On a Stavrobot version that supports tool approvals, `submit_story` needs your approval for every call, because it posts publicly under your account. When the agent calls it, the story is not submitted until you approve, and Stavrobot sends you an approval request. You can approve that one call, or allow the tool as a whole for 1 hour, for 1 day, or always. You can see and revoke approvals on the `/approvals` page of the web interface.
+
+`get_front_page` and `stalk` need no approval.
+
+Older Stavrobot versions ignore this setting and submit stories without asking.
+
 ## Configuration
 
 - `api_key` (required): OpenAI API key used by the `stalk` tool.
