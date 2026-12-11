@@ -1,0 +1,19 @@
+{
+  "name": "get_item",
+  "description": "Fetch a Hacker News story or comment by ID, with a bounded slice of its comment tree in threaded order. Use depth to control how many reply levels are included and max_comments to cap the total.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "id": {
+      "type": "integer",
+      "description": "The Hacker News item ID of a story or comment."
+    },
+    "depth": {
+      "type": "integer",
+      "description": "How many levels of replies to return (1-3). Defaults to 1."
+    },
+    "max_comments": {
+      "type": "integer",
+      "description": "Maximum number of comments to return across all levels (1-500). Defaults to 200."
+    }
+  }
+}

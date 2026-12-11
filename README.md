@@ -1,6 +1,6 @@
 # Hackernews plugin
 
-Fetch stories and data from Hacker News using the official API.
+Search Hacker News, read stories and their discussions, and submit stories. Search and discussions come from the public [Algolia HN Search API](https://hn.algolia.com/api), the front page and the rank order of replies from the [official HN API](https://github.com/HackerNews/API).
 
 This plugin also includes a user-analysis tool powered by OpenAI.
 
@@ -17,6 +17,32 @@ Fetch the top stories from the Hacker News front page. Returns title, URL, autho
 **Parameters:**
 
 - `limit` (integer, optional): Number of stories to fetch (1–500). Defaults to 30.
+
+### `search`
+
+Search Hacker News stories and comments. Returns the author and date of each result, plus the title, URL, points and comment count for stories, or the text and parent story for comments.
+
+**Parameters (all optional):**
+
+- `query` (string): The text to search for.
+- `type` (string): `story`, `comment`, `ask_hn`, `show_hn`, `front_page` or `all`. Defaults to `all`.
+- `sort` (string): `relevance` or `date`. Defaults to `relevance`.
+- `author` (string): Only results by this user.
+- `created_after`, `created_before` (string): ISO dates that limit the results to a time range.
+- `min_points`, `min_comments` (integer): Minimum points or comment count.
+- `story_id` (integer): Only search within this story's discussion.
+- `limit` (integer): Results per page (1–100). Defaults to 20.
+- `page` (integer): Page number, starting at 0.
+
+### `get_item`
+
+Fetch a story or a comment by ID, with the replies below it. Direct replies come in Hacker News rank order, deeper replies oldest first. Each reply says how many replies are below it, at all depths, so the agent can fetch the busy sub-threads next.
+
+**Parameters:**
+
+- `id` (integer, required): The story or comment ID.
+- `depth` (integer, optional): How many levels of replies to return (1–3). Defaults to 1.
+- `max_comments` (integer, optional): The most replies to return in total (1–500). Defaults to 200.
 
 ### `stalk`
 
@@ -45,7 +71,7 @@ Requires the `cookie` config value to be set (see Configuration below).
 
 On a Stavrobot version that supports tool approvals, `submit_story` needs your approval for every call, because it posts publicly under your account. When the agent calls it, the story is not submitted until you approve, and Stavrobot sends you an approval request. You can approve that one call, or allow the tool as a whole for 1 hour, for 1 day, or always. You can see and revoke approvals on the `/approvals` page of the web interface.
 
-`get_front_page` and `stalk` need no approval.
+The other tools need no approval.
 
 Older Stavrobot versions ignore this setting and submit stories without asking.
 

@@ -1,0 +1,51 @@
+{
+  "name": "search",
+  "description": "Search Hacker News stories and comments via the Algolia HN Search API. Supports filtering by type, author, date, points, comment count, and thread.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "query": {
+      "type": "string",
+      "description": "Text to search for. Omit to browse recent or popular items."
+    },
+    "type": {
+      "type": "string",
+      "description": "What to search: story, comment, ask_hn, show_hn, front_page, or all. Defaults to all."
+    },
+    "sort": {
+      "type": "string",
+      "description": "relevance (default) ranks by relevance, date returns newest first."
+    },
+    "author": {
+      "type": "string",
+      "description": "Only return items by this Hacker News username."
+    },
+    "created_after": {
+      "type": "string",
+      "description": "Only return items created at or after this ISO date or datetime, e.g. 2024-01-31."
+    },
+    "created_before": {
+      "type": "string",
+      "description": "Only return items created at or before this ISO date or datetime, e.g. 2024-12-31."
+    },
+    "min_points": {
+      "type": "integer",
+      "description": "Only return stories with at least this many points."
+    },
+    "min_comments": {
+      "type": "integer",
+      "description": "Only return stories with at least this many comments."
+    },
+    "story_id": {
+      "type": "integer",
+      "description": "Only search within the story with this Hacker News id, e.g. to find its comments."
+    },
+    "limit": {
+      "type": "integer",
+      "description": "Number of results to return (1-100). Defaults to 20."
+    },
+    "page": {
+      "type": "integer",
+      "description": "Zero-based page of results. Defaults to 0."
+    }
+  }
+}
